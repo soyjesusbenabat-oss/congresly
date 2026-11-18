@@ -198,12 +198,14 @@
   }
 
   // ---------- Formulario «Solicitar demo» ----------
-  // Provisional: prepara un correo con los datos. Se sustituirá por un servicio de formularios.
+  // Lo envía Web3Forms a info@intracom.es (la misma clave que el formulario de congresos.portalintracom.com).
+  var CLAVE_WEB3FORMS = "b88f1022-d00f-4627-b86e-79ca6d6e02b6";
   var form = document.getElementById("formulario");
   var estado = form.querySelector(".f-estado");
+  var boton = form.querySelector('button[type="submit"]');
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (form.web.value) return;
+    if (form.web.value || boton.disabled) return;
     var ok = true;
     form.querySelectorAll("[required]").forEach(function (campo) {
       var valido = campo.type === "checkbox" ? campo.checked : campo.checkValidity() && campo.value.trim() !== "";
@@ -216,15 +218,40 @@
       var campo = l.querySelector("input, select, textarea");
       etiquetas[campo.name] = l.querySelector("span").textContent;
     });
-    var cuerpo = ["nombre", "entidad", "tipo", "correo", "telefono", "mensaje"]
+    var datos = new FormData();
+    datos.append("access_key", CLAVE_WEB3FORMS);
+    datos.append("subject", form.dataset.asunto + " · " + form.entidad.value.trim());
+    datos.append("from_name", "Web de Congresly");
+    datos.append("replyto", form.correo.value.trim());
+    ["nombre", "entidad", "tipo", "correo", "telefono", "mensaje"]
       .filter(function (k) { return form[k].value.trim(); })
-      .map(function (k) { return etiquetas[k] + ": " + form[k].value.trim(); })
-      .join("\n");
+      .forEach(function (k) { datos.append(etiquetas[k], form[k].value.trim()); });
     var destino = form.dataset.destino;
-    if (typeof gtag === "function") gtag("event", "generate_lead", { send_to: "G-75845ZEX34" });
-    window.location.href = "mailto:" + destino + "?subject=" + encodeURIComponent(form.dataset.asunto + " · " + form.entidad.value.trim()) + "&body=" + encodeURIComponent(cuerpo);
-    estado.className = "f-estado ok";
-    estado.textContent = estado.dataset.gracias + " " + destino + ".";
+    var fallo = function () {
+      boton.disabled = false;
+      estado.className = "f-estado error";
+      estado.innerHTML = "";
+      estado.appendChild(document.createTextNode(estado.dataset.fallo + " "));
+      var a = document.createElement("a");
+      a.href = "mailto:" + destino;
+      a.textContent = destino;
+      estado.appendChild(a);
+      estado.appendChild(document.createTextNode("."));
+    };
+    boton.disabled = true;
+    estado.className = "f-estado";
+    estado.textContent = estado.dataset.enviando;
+    fetch("https://api.web3forms.com/submit", { method: "POST", body: datos, headers: { Accept: "application/json" } })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.success) return fallo();
+        if (typeof gtag === "function") gtag("event", "generate_lead", { send_to: "G-75845ZEX34" });
+        form.reset();
+        boton.disabled = false;
+        estado.className = "f-estado ok";
+        estado.textContent = estado.dataset.gracias;
+      })
+      .catch(fallo);
   });
   form.addEventListener("input", function (e) {
     var l = e.target.closest("label");

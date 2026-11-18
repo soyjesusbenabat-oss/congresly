@@ -28,12 +28,24 @@ node construir.mjs
 2. Añadir `{ codigo: "en", carpeta: "en" }` a `IDIOMAS` en `construir.mjs`.
 3. `node construir.mjs` genera `en/index.html` y lo añade al sitemap. En inglés, «conference», nunca «congress».
 
+## Resumen funcional (PDF)
+
+`descargas/congresly-resumen-funcional.pdf` se genera desde `fuente/resumen-funcional.html`:
+
+```bash
+node construir-resumen.mjs && node construir.mjs
+```
+
+El primero crea el PDF y pone su número de páginas en `textos/es.json`; el segundo lo lleva a la web. Usa el Playwright de la plataforma (variable `PLAYWRIGHT_DE` para otra ruta). El resumen no menciona a Intracom, ni Claude, ni funciones internas.
+
+## Formulario
+
+«Solicitar demo» se envía con Web3Forms a info@intracom.es, con la misma clave que el formulario de congresos.portalintracom.com (`CLAVE_WEB3FORMS` en `web.js`). La privacidad ya lo explica.
+
 ## Pendiente
 
-- **Resumen funcional**: los botones de descarga apuntan a `descargas/congresly-resumen-funcional.pdf`, que aún no existe. Llevan `data-evento="descarga_resumen"` para medir los clics si se añade analítica.
 
 - **Dominio**: `www.congresly.com` (`DOMINIO` en `construir.mjs` y fichero `CNAME`). En el registrador: registro CNAME `www` → `soyjesusbenabat-oss.github.io` y, para que `congresly.com` sin www también funcione, registros A del dominio raíz a 185.199.108.153, 185.199.109.153, 185.199.110.153 y 185.199.111.153. En GitHub: Settings → Pages → Custom domain `www.congresly.com` y «Enforce HTTPS».
-- **Formulario**: ahora abre el programa de correo con la solicitud preparada para info@intracom.es. Falta elegir un servicio de formularios.
 - **Textos legales**: hechos con los datos de Portal Intracom; pendiente de revisión por asesoría jurídica.
 
 ## Datos de ejemplo

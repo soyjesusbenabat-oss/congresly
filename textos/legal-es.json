@@ -1,7 +1,7 @@
 {
   "_comun": {
     "volver": "Volver a la web",
-    "actualizado": "Última actualización: 5 de noviembre de 2026",
+    "actualizado": "Última actualización: 18 de noviembre de 2026",
     "otros": "Otros textos legales"
   },
   "aviso-legal": {
@@ -85,7 +85,7 @@
             "Datos técnicos mínimos de la visita (dirección IP, navegador, página consultada), que recogen de forma automática el servicio de alojamiento y el de tipografías para servir la web.",
             "Datos estadísticos de la visita, solo si usted acepta las cookies: Google Analytics recoge qué páginas consulta, de dónde llega y qué hace en ellas, con un identificador de su navegador que no nos dice quién es usted. No recibe lo que usted escribe en el formulario."
           ],
-          "El formulario de la web no guarda nada: prepara un correo con los datos que usted escribe y es usted quien lo envía desde su propio programa de correo a info@intracom.es."
+          "El formulario de la web no guarda nada en esta web: envía los datos que usted escribe a nuestro correo, info@intracom.es."
         ]
       },
       {
@@ -117,7 +117,8 @@
           "Para prestar el servicio recurrimos a proveedores que actúan como encargados del tratamiento y solo siguiendo nuestras instrucciones:",
           [
             "Google: correo electrónico (Google Workspace), donde recibimos y respondemos su solicitud, servicio de tipografías de la web (Google Fonts) y, si usted lo acepta, estadísticas de visitas (Google Analytics, de Google Ireland Limited, con las señales de publicidad personalizada desactivadas).",
-            "GitHub (Microsoft): alojamiento de esta web."
+            "GitHub (Microsoft): alojamiento de esta web.",
+            "Web3Forms (Web3Forms LLC, Estados Unidos): envío del formulario de solicitud de demostración. Solo recibe los datos para hacérnoslos llegar por correo."
           ],
           "No vendemos sus datos ni los cedemos a terceros, salvo obligación legal."
         ]
@@ -125,7 +126,8 @@
       {
         "h": "Transferencias internacionales",
         "b": [
-          "Google y GitHub pueden tratar datos en Estados Unidos. Ambas empresas están adheridas al Marco de Privacidad de Datos UE-EE. UU., reconocido por la Comisión Europea como garantía adecuada, y aplican además las cláusulas contractuales tipo aprobadas por la Comisión."
+          "Google y GitHub pueden tratar datos en Estados Unidos. Ambas empresas están adheridas al Marco de Privacidad de Datos UE-EE. UU., reconocido por la Comisión Europea como garantía adecuada, y aplican además las cláusulas contractuales tipo aprobadas por la Comisión.",
+          "Web3Forms, que gestiona el envío del formulario, también está en Estados Unidos. Esa transferencia está amparada en las cláusulas contractuales tipo aprobadas por la Comisión Europea."
         ]
       },
       {

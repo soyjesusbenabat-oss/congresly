@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Congresly · Resumen funcional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Fuente del PDF descargas/congresly-resumen-funcional.pdf. Se genera con: node construir-resumen.mjs -->
+<style>
+  @page { size: A4; margin: 20mm 18mm 18mm; }
+  @page :first { margin: 0; }
+  :root { --tinta: #0E1A2B; --gris: #556172; --linea: #E3E6EA; --acento: #12B5A6; --acento-oscuro: #0B8F83; --crema: #F6F4EF; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: var(--tinta); font-size: 10.4pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .portada { height: 297mm; background: var(--tinta); color: #fff; padding: 30mm 22mm 24mm; display: flex; flex-direction: column; page-break-after: always; position: relative; overflow: hidden; }
+  .portada::after { content: ""; position: absolute; right: -60mm; top: -40mm; width: 170mm; height: 170mm; border-radius: 50%; background: radial-gradient(circle, rgba(18,181,166,.35), rgba(18,181,166,0) 65%); }
+  .marca { display: flex; align-items: center; gap: 12px; font-size: 22pt; font-weight: 800; letter-spacing: -.03em; }
+  .marca svg { width: 44px; height: 44px; }
+  .portada h1 { font-size: 38pt; line-height: 1.05; letter-spacing: -.035em; font-weight: 800; margin: auto 0 10mm; max-width: 150mm; }
+  .portada h1 em { font-style: normal; color: var(--acento); }
+  .portada p { font-size: 13pt; color: #C9D3DE; max-width: 140mm; margin: 0 0 18mm; }
+  .portada ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 10mm; font-size: 10.5pt; color: #E8EEF3; }
+  .portada li { border-top: 1px solid rgba(255,255,255,.2); padding-top: 3mm; }
+  .portada li b { display: block; color: #fff; font-size: 11.5pt; }
+  .portada .pie { margin-top: 18mm; font-size: 9.5pt; color: #8FA0B3; display: flex; justify-content: space-between; }
+  h2 { font-size: 17pt; letter-spacing: -.02em; margin: 0 0 3mm; padding-top: 2mm; break-after: avoid; }
+  h2 span { color: var(--acento-oscuro); margin-right: 6px; }
+  h2 + p.intro { color: var(--gris); margin: 0 0 5mm; }
+  h3 { font-size: 11.5pt; margin: 5mm 0 1.5mm; break-after: avoid; }
+  section { margin-bottom: 8mm; }
+  section.nueva { break-before: page; }
+  ul { margin: 0; padding-left: 5mm; }
+  li { margin: 0 0 1.4mm; }
+  li::marker { color: var(--acento); }
+  strong { font-weight: 700; }
+  .caja { background: var(--crema); border-radius: 4mm; padding: 4mm 5mm; margin: 3mm 0; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; font-size: 10pt; break-inside: avoid; }
+  th, td { text-align: left; padding: 2.4mm 3mm; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  th { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .06em; color: var(--gris); }
+  td:first-child { font-weight: 700; width: 38mm; }
+  .cierre { break-inside: avoid; background: var(--tinta); color: #fff; border-radius: 5mm; padding: 8mm; margin-top: 8mm; }
+  .cierre h2 { color: #fff; }
+  .cierre p { color: #C9D3DE; margin: 0 0 3mm; }
+  .cierre a { color: var(--acento); font-weight: 700; text-decoration: none; font-size: 12pt; }
+</style>
+</head>
+<body>
+
+<div class="portada">
+  <div class="marca">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#12B5A6"/><path d="M21.5 10.2A8 8 0 1 0 21.5 21.8" fill="none" stroke="#0E1A2B" stroke-width="3.4" stroke-linecap="round"/><circle cx="22.4" cy="16" r="2.4" fill="#F6F4EF"/></svg>
+    congresly
+  </div>
+  <h1>Resumen <em>funcional</em></h1>
+  <p>Una plataforma para gestionar congresos académicos y científicos de principio a fin: convocatoria, evaluación, inscripción y pago, programa, sede, aula virtual, certificados y encuestas.</p>
+  <ul>
+    <li><b>Para quien participa</b>Todo su recorrido desde la web y su área privada.</li>
+    <li><b>Para el comité</b>Evaluación por pares ciega, con asignación automática.</li>
+    <li><b>Para la secretaría</b>Pagos, facturas, acreditaciones y certificados.</li>
+    <li><b>Con IA</b>Un asistente para congresistas y otro para el equipo.</li>
+  </ul>
+  <div class="pie"><span>www.congresly.com</span><span>Noviembre de 2026</span></div>
+</div>
+
+<section>
+  <h2><span>1</span>Cómo está organizada</h2>
+  <p class="intro">Cada congreso funciona por separado, con su web, sus datos y su equipo.</p>
+  <ul>
+    <li><strong>Tres caras por congreso.</strong> Una web pública con la información y las convocatorias, un área privada para cada congresista y un panel de gestión para el equipo organizador.</li>
+    <li><strong>Varias entidades.</strong> Si gestiona congresos de distintas entidades, cada una tiene sus congresos, su equipo, sus datos fiscales, sus textos legales, su remitente de correo y sus claves de pago. Los datos de las personas inscritas también quedan separados entre entidades, como exige el RGPD.</li>
+    <li><strong>Idiomas.</strong> Español, inglés, portugués e italiano. Cada congreso elige los suyos, y cada persona ve la web, los correos y los certificados en su idioma.</li>
+    <li><strong>Módulos que se activan por congreso.</strong> Evaluación, programa, acreditaciones, formación continuada, encuestas y asistente de IA se encienden solo en los congresos que los necesitan.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span>2</span>Lo que ve quien participa</h2>
+  <p class="intro">La persona hace todo su recorrido desde la web del congreso y su área privada, sin escribir a la secretaría.</p>
+
+  <h3>Web pública del congreso</h3>
+  <ul>
+    <li>Nombre, fechas, sede, formato (presencial, online o híbrido) y fechas importantes de cada fase.</li>
+    <li>Colores, logotipo e imágenes propios del congreso.</li>
+    <li>Programa publicado, cuando el congreso lo activa.</li>
+    <li>Política de privacidad, aviso legal, cookies y condiciones de inscripción con los datos de la entidad organizadora.</li>
+    <li>Enlace aparte para oyentes, que asisten sin presentar comunicación y tienen tarifas propias.</li>
+    <li>Verificación de certificados: con el código del certificado, cualquiera comprueba que es auténtico.</li>
+  </ul>
+
+  <h3>Acceso al área privada</h3>
+  <ul>
+    <li>Sin contraseñas: la persona escribe su correo y recibe un enlace y un código de 6 dígitos; sirve cualquiera de los dos.</li>
+    <li>La primera vez acepta el tratamiento de datos (RGPD) y completa su perfil.</li>
+  </ul>
+
+  <h3>Comunicaciones</h3>
+  <ul>
+    <li>Envía propuestas con título, resumen, línea temática, modalidad (oral, póster…) y coautores. Los coautores quedan vinculados y aparecen en los certificados.</li>
+    <li>Ve el estado de cada propuesta: enviada, en evaluación, aceptada, rechazada o con cambios pedidos.</li>
+    <li>Si el comité pide cambios, recibe los comentarios anónimos de los revisores y sube la versión corregida desde su área.</li>
+    <li>Una vez aceptada la propuesta, sube el texto completo si el congreso lo pide.</li>
+  </ul>
+
+  <h3>Inscripción y pago</h3>
+  <ul>
+    <li>Elige su tarifa. Las tarifas tienen fechas, plazas y requisitos: por ejemplo, solo para quien tiene una comunicación aceptada, o distintas para presencial y online.</li>
+    <li>Rellena sus datos fiscales para la factura (particular o institución, NIF…).</li>
+    <li>Paga con tarjeta por Redsys, por transferencia subiendo el justificante para que la secretaría lo valide, o con orden de compra institucional.</li>
+    <li>Las inscripciones exentas (socios, invitados) no pasan por el pago.</li>
+    <li>Descarga su factura en PDF y, si la necesita, el documento previo de pago.</li>
+  </ul>
+
+  <h3>Durante el congreso</h3>
+  <ul>
+    <li>Acreditación con QR en el área privada, que también recibe por correo. El QR no lleva datos personales, solo un código.</li>
+    <li>Aula virtual para las sesiones online, solo con la inscripción válida. El público ve la sesión, escribe en el chat y levanta la mano; el moderador da la palabra. Las sesiones grabadas quedan disponibles para los inscritos.</li>
+  </ul>
+
+  <h3>Después del congreso</h3>
+  <ul>
+    <li>Encuestas de satisfacción, generales o por sesión. En las anónimas, la plataforma guarda que la persona respondió, pero no qué respondió.</li>
+    <li>Test de formación continuada, cuando el congreso da créditos.</li>
+    <li>Certificados en PDF y en su idioma: aceptación de la comunicación, presentación, asistencia, participación como ponente o moderador, y créditos de formación continuada con las horas.</li>
+    <li>Si el congreso marca una encuesta como obligatoria, los certificados se liberan cuando la persona la responde.</li>
+  </ul>
+
+  <div class="caja">
+    <strong>Asistente de IA del área privada.</strong> Un chat que responde en el idioma de la persona sobre el programa, las fechas y la sede, las normas de envío, el estado de sus comunicaciones e inscripción, y dónde tiene sus certificados y facturas. Solo ve los datos de esa persona y, si no sabe algo, remite al correo de la secretaría.
+  </div>
+</section>
+
+<section class="nueva">
+  <h2><span>3</span>Panel de gestión del congreso</h2>
+  <p class="intro">El menú lateral sigue el orden en que se trabaja un congreso: resumen, configurar, comunicaciones, inscripciones, programa, en la sede y después.</p>
+
+  <h3>Resumen</h3>
+  <ul>
+    <li>Cifras clave: inscripciones, pagos, comunicaciones por estado e ingresos.</li>
+    <li>Tareas pendientes, como pagos por revisar o propuestas sin decidir, y avisos útiles.</li>
+  </ul>
+
+  <h3>Configurar</h3>
+  <ul>
+    <li><strong>Datos generales:</strong> nombre, sede, fechas, moneda, idiomas, formato y correo de la secretaría.</li>
+    <li><strong>Identidad visual:</strong> colores, logotipo e imágenes, con vista previa.</li>
+    <li><strong>Fechas:</strong> apertura y cierre del envío de propuestas y de la inscripción, publicación de resultados y liberación de certificados.</li>
+    <li><strong>Líneas temáticas y modalidades,</strong> con títulos en cada idioma.</li>
+    <li><strong>Tarifas:</strong> precio con IVA incluido, fechas, plazas, si exige comunicación aceptada y si es presencial u online.</li>
+    <li><strong>Formularios:</strong> los campos del perfil, de las propuestas, de la inscripción y de los datos fiscales.</li>
+    <li><strong>Traducciones:</strong> todos los textos de la web en cada idioma, con aviso de los que faltan y traducción automática para revisarla después.</li>
+    <li><strong>Correos:</strong> cada plantilla automática, editable por idioma.</li>
+    <li><strong>Publicación:</strong> comprueba que no falta nada imprescindible antes de publicar.</li>
+    <li><strong>Nueva edición:</strong> un congreso se clona para el año siguiente con las fechas desplazadas.</li>
+  </ul>
+
+  <h3>Comunicaciones</h3>
+  <ul>
+    <li><strong>Propuestas:</strong> listado con filtros y búsqueda, ficha con autores y archivos, decisiones una a una o en bloque (aceptar, rechazar, cambiar de modalidad), etiquetas, exportación a CSV y descarga de archivos en ZIP.</li>
+    <li><strong>Evaluación por pares:</strong> criterios con puntuación y peso; revisión ciega, con archivos que llegan al revisor sin metadatos de autoría; asignación automática de revisores por línea temática y carga de trabajo, evitando conflictos de interés (probada con 1.000 propuestas); reasignación manual; aviso para pedir una tercera revisión cuando dos revisores discrepan mucho; recordatorios automáticos a revisores con evaluaciones pendientes.</li>
+    <li><strong>Evaluación del texto completo:</strong> además del resumen, el comité puede evaluar por pares el texto definitivo de las comunicaciones aceptadas.</li>
+    <li><strong>Mis evaluaciones:</strong> la pantalla del revisor, que solo ve lo que tiene asignado.</li>
+    <li><strong>Comité:</strong> tablero con las puntuaciones medias y los comentarios, desde el que se acepta, se rechaza o se piden cambios, se abre una ronda de corrección y se resuelve la versión corregida.</li>
+    <li><strong>Premios:</strong> candidaturas, criterios propios y votación del jurado.</li>
+    <li><strong>Textos completos y autores:</strong> quién ha subido el texto definitivo, y todas las personas autoras y coautoras con sus propuestas.</li>
+  </ul>
+
+  <h3>Inscripciones</h3>
+  <ul>
+    <li><strong>Inscripciones:</strong> listado con estado (pendiente de pago, pagada, exenta, cancelada o reembolsada), ficha de cada persona, validación de justificantes de transferencia, pagos marcados a mano, cancelaciones, devoluciones de pagos con tarjeta y corrección de datos fiscales.</li>
+    <li><strong>Facturas:</strong> numeración propia por congreso (por ejemplo F26-0001), PDF con la plantilla de la entidad, anulación con factura rectificativa y exportación a CSV para la contabilidad.</li>
+  </ul>
+
+  <h3>Programa</h3>
+  <ul>
+    <li><strong>Espacios y sesiones:</strong> salas presenciales o virtuales; sesiones con día y hora, tipo (ponencia, mesa, taller, comunicaciones orales…), horas lectivas y quién interviene.</li>
+    <li><strong>Parrilla visual</strong> por día y sala, con arrastrar y soltar y aviso de solapamientos de sala o de ponente.</li>
+    <li><strong>Publicación por versiones:</strong> al republicar con cambios, se puede avisar por correo a las personas afectadas.</li>
+    <li>Convocatoria a ponentes con su horario, PDF del programa en cada idioma y certificados de intervención para ponentes y moderadores.</li>
+    <li><strong>Aula virtual:</strong> salas con nombre, horario, moderador y ponencias; grabación opcional; registro del tiempo que cada persona estuvo conectada.</li>
+  </ul>
+
+  <h3>En la sede</h3>
+  <ul>
+    <li><strong>Acreditaciones:</strong> QR único por inscripción; impresión por lotes en A6, 4 por A4 o tarjeta tipo carné, o reimpresión suelta; envío por correo antes del congreso; categorías como organización, ponente, comité o patrocinador.</li>
+    <li><strong>Control de acceso:</strong> aplicación web para el móvil del personal de puerta. Lee el QR y dice al momento si la persona es válida o está sin pagar, registra entradas y salidas por sala, y funciona sin conexión.</li>
+    <li><strong>Asistencia:</strong> quién ha entrado, por día, sala y punto de control, actualizada cada 15 segundos y exportable a CSV.</li>
+  </ul>
+
+  <h3>Después</h3>
+  <ul>
+    <li><strong>Formación continuada:</strong> minutos de cada persona en cada sesión, sumando puerta y aula virtual sin duplicar; correcciones manuales con motivo; reglas de créditos (porcentaje mínimo, test aprobado, encuesta respondida); certificados solo a quien cumple; informe para la comisión acreditadora en PDF y CSV.</li>
+    <li><strong>Encuestas:</strong> constructor visual con preguntas de opción, escala, texto y valoración de ponentes; plantillas reutilizables; opciones de anónima y obligatoria; envío automático al terminar el congreso o cada sesión, con recordatorios; resultados con gráficos, en PDF y CSV, e informe por ponente.</li>
+  </ul>
+
+  <div class="caja">
+    <strong>Asistente de IA del equipo.</strong> En el modo <em>Consultar</em> responde preguntas en lenguaje normal («¿cuántos tienen el pago pendiente?») con cifras y un enlace a la pantalla, siempre con los permisos de quien pregunta. En el modo <em>Preparar</em> propone configuración (fechas, líneas, modalidades, tarifas, criterios, sesiones) y borradores de correo en los idiomas del congreso. No guarda nada hasta que alguien lo confirma, cada cambio queda en el historial y nunca envía correos ni publica por su cuenta.
+  </div>
+</section>
+
+<section>
+  <h2><span>4</span>Correos automáticos</h2>
+  <ul>
+    <li>Cada paso del recorrido envía su correo con el remitente de la entidad organizadora, con cola de envío, reintentos y reenvío desde el panel.</li>
+    <li>Cubren el acceso; la propuesta recibida, aceptada, rechazada o con cambios; la inscripción y el pago; la factura; la acreditación; la convocatoria y los cambios de programa; las encuestas y sus recordatorios; los certificados disponibles; y los recordatorios a revisores.</li>
+    <li>Todas las plantillas se editan por idioma, y los envíos a muchas personas piden confirmación con vista previa.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span>5</span>Equipo y permisos</h2>
+  <p class="intro">Cada persona del equipo ve y hace solo lo que su papel permite, en un congreso concreto o en todos los de la entidad.</p>
+  <table>
+    <thead><tr><th>Papel</th><th>Qué puede hacer</th></tr></thead>
+    <tbody>
+      <tr><td>Administración</td><td>Gestiona por completo la entidad y sus congresos</td></tr>
+      <tr><td>Evaluación</td><td>Toma las decisiones del comité científico</td></tr>
+      <tr><td>Lectura</td><td>Ve todo, sin modificar</td></tr>
+      <tr><td>Revisión</td><td>Solo las propuestas que tiene asignadas, de forma anónima</td></tr>
+      <tr><td>Personal de puerta</td><td>Solo la aplicación de control de acceso</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2><span>6</span>Seguridad y registro</h2>
+  <ul>
+    <li><strong>Historial de auditoría:</strong> quién cambió qué y cuándo, incluidos los cambios hechos con el asistente de IA.</li>
+    <li><strong>Datos aislados</strong> por entidad en la propia base de datos.</li>
+    <li><strong>Archivos privados</strong> con enlaces temporales.</li>
+    <li><strong>Pagos firmados y verificados</strong> con Redsys.</li>
+    <li><strong>QR comprobado al leerlo:</strong> el QR no guarda si la persona pagó; la plataforma lo comprueba en el momento de escanear.</li>
+  </ul>
+
+  <div class="cierre">
+    <h2>Véalo con su propio congreso en mente</h2>
+    <p>Le mostramos la plataforma en una videollamada de unos 30 minutos, con los módulos que le interesan.</p>
+    <a href="https://www.congresly.com/#demo">www.congresly.com · Solicitar demo →</a>
+  </div>
+</section>
+
+</body>
+</html>

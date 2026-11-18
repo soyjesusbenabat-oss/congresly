@@ -311,9 +311,11 @@
     "privacidad": "He leído la <a href='privacidad.html'>política de privacidad</a> y acepto que se usen estos datos solo para responder a mi solicitud.",
     "enviar": "Solicitar demo",
     "obligatorio": "Revise los campos marcados.",
-    "gracias": "Se abrirá su programa de correo con la solicitud preparada. Si no se abre, escríbanos a",
+    "gracias": "Gracias. Hemos recibido su solicitud y le escribiremos en uno o dos días laborables.",
     "asunto": "Solicitud de demo de Congresly",
-    "correo_destino": "info@intracom.es"
+    "correo_destino": "info@intracom.es",
+    "enviando": "Enviando…",
+    "fallo": "No hemos podido enviar la solicitud. Inténtelo de nuevo o escríbanos a"
   },
   "pie": {
     "lema": "Plataforma de gestión de congresos académicos y científicos.",
@@ -460,7 +462,7 @@
   "descarga": {
     "texto": "¿Prefiere verlo antes por su cuenta?",
     "boton": "Descargar el resumen funcional",
-    "detalle": "PDF · 8 páginas",
+    "detalle": "PDF · 7 páginas",
     "enlace_corto": "o descargue el resumen funcional (PDF)"
   }
 }
