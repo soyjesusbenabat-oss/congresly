@@ -24,18 +24,20 @@
       "bloqueado": "Este contenido es de un tercero y puede instalar cookies en su navegador. No se carga hasta que usted lo autoriza.",
       "cargar": "Cargar este contenido",
       "abrirFuera": "Abrirlo en su web",
-      "aviso": "Esta web utiliza Google Analytics para saber cuántas personas la visitan y qué páginas consultan. Todo ello puede instalar cookies. No cargamos nada de eso hasta que usted lo decida."
+      "aviso": "Esta web utiliza Google Analytics para saber cuántas personas la visitan y qué páginas consultan, y la etiqueta de medición de Google Ads para saber qué anuncios funcionan. Todo ello puede instalar cookies, algunas con finalidad publicitaria. No cargamos nada de eso hasta que usted lo decida."
     }
   },
   "patrones": [],
-  "ads": null,
+  "ads": "AW-18495630635",
   "ga": "G-75845ZEX34",
   "plataforma": "conferences.portalintracom.com",
-  "politica": "/cookies.html"
+  "politica": "/cookies.html",
+  "version": "v3"
 };
 
-  // Analytics es una finalidad nueva: quien aceptó antes no aceptó esto y hay que volver a preguntar
-  var CLAVE = "intracom_cookies_" + (CFG.ga ? "v2" : "v1");
+  // Analytics es una finalidad nueva: quien aceptó antes no aceptó esto y hay que volver a preguntar.
+  // Una web que añade otra finalidad después (por ejemplo, Google Ads) sube su propia versión
+  var CLAVE = "intracom_cookies_" + (CFG.version || (CFG.ga ? "v2" : "v1"));
   var ID_BANNER = "intracom-cookies";
   var ID_CSS = "intracom-cookies-css";
 

@@ -245,7 +245,12 @@
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j.success) return fallo();
-        if (typeof gtag === "function") gtag("event", "generate_lead", { send_to: "G-75845ZEX34" });
+        // gtag solo existe si la persona ha aceptado las cookies (cookies.js)
+        if (typeof gtag === "function") {
+          gtag("event", "generate_lead", { send_to: "G-75845ZEX34" });
+          // Conversión «Congresly - Solicitar demo» de Google Ads
+          gtag("event", "conversion", { send_to: "AW-18495630635/nI_OCK3IiLwdEKvas_NE" });
+        }
         form.reset();
         boton.disabled = false;
         estado.className = "f-estado ok";
