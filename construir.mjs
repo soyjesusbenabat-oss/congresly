@@ -6,6 +6,11 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 // Dominio de la web (canónica, Open Graph, sitemap y robots). Debe coincidir con el fichero CNAME.
 const DOMINIO = "https://www.congresly.com/";
 const IDIOMAS = [{ codigo: "es", carpeta: "" }];
+// Página de aterrizaje de Latinoamérica (campaña de Google Ads). GitHub Pages sirve latam.html en /latam.
+const LATAM = "latam";
+// Versiones en español por región: se declaran igual en la portada y en /latam
+const HREFLANG = `<link rel="alternate" hreflang="es-ES" href="${DOMINIO}">
+<link rel="alternate" hreflang="es-419" href="${DOMINIO}${LATAM}">`;
 const VERSION = new Date().toISOString().slice(0, 10).replaceAll("-", "");
 
 const plantilla = readFileSync("fuente/plantilla.html", "utf8");
@@ -21,6 +26,7 @@ for (const { codigo, carpeta } of IDIOMAS) {
     return comillas(v);
   };
   const html = plantilla
+    .replaceAll("[[HREFLANG]]", HREFLANG)
     .replaceAll("[[URL]]", url)
     .replaceAll("[[VERSION]]", VERSION)
     .replace(/\{\{([\w.]+)\}\}/g, (_, clave) => valor(clave));
@@ -45,7 +51,7 @@ for (const { codigo, carpeta } of IDIOMAS) {
       .replaceAll("[[DESCRIPCION]]", comillas(doc.descripcion))
       .replaceAll("[[PAGINA]]", pagina)
       .replaceAll("[[VOLVER]]", comun.volver)
-      .replaceAll("[[ACTUALIZADO]]", comun.actualizado)
+      .replaceAll("[[ACTUALIZADO]]", doc.actualizado || comun.actualizado)
       .replaceAll("[[OTROS]]", comillas(comun.otros))
       .replaceAll("[[OTROS_ENLACES]]", otros)
       .replaceAll("[[INTRO]]", doc.intro)
@@ -58,13 +64,44 @@ for (const { codigo, carpeta } of IDIOMAS) {
   }
 }
 
+// /latam: textos de latam.json sobre los de es.json, y bloques traídos de la portada
+{
+  const mezclar = (a, b) =>
+    b && typeof b === "object" && !Array.isArray(b)
+      ? Object.fromEntries([...new Set([...Object.keys(a || {}), ...Object.keys(b)])].map((k) => [k, k in b ? mezclar(a?.[k], b[k]) : a[k]]))
+      : b;
+  const t = mezclar(JSON.parse(readFileSync("textos/es.json", "utf8")), JSON.parse(readFileSync("textos/latam.json", "utf8")));
+  const trozo = (desde, hasta) => {
+    const i = plantilla.indexOf(desde);
+    const f = plantilla.indexOf(hasta, i);
+    if (i < 0 || f < 0) throw new Error(`No encuentro en la portada el bloque «${desde}»`);
+    return plantilla.slice(i, f);
+  };
+  let demo = 0;
+  const html = readFileSync("fuente/latam.html", "utf8")
+    .replace(/\[\[PORTADA: (.+?) \| (.+?)\]\]/g, (_, desde, hasta) => trozo(desde, hasta))
+    .replace(/(<span class="demo__num">)\d+/g, (_, a) => `${a}0${++demo}`)
+    .replaceAll("CO-027", "PO-027")
+    .replaceAll("[[HREFLANG]]", HREFLANG)
+    .replaceAll("[[URL]]", DOMINIO + LATAM)
+    .replaceAll("[[DOMINIO]]", DOMINIO)
+    .replaceAll("[[VERSION]]", VERSION)
+    .replace(/\{\{([\w.]+)\}\}/g, (_, clave) => {
+      const v = clave.split(".").reduce((o, k) => (o == null ? o : o[k]), t);
+      if (v == null) throw new Error(`Falta el texto «${clave}» para /latam`);
+      return comillas(v);
+    });
+  writeFileSync(`${LATAM}.html`, html);
+  console.log(`${LATAM}.html · ${html.length.toLocaleString("es")} caracteres`);
+}
+
 const hoy = new Date().toISOString().slice(0, 10);
 writeFileSync(
   "sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${IDIOMAS.map(({ carpeta }) => `  <url>
-    <loc>${DOMINIO}${carpeta ? carpeta + "/" : ""}</loc>
+${[...IDIOMAS.map(({ carpeta }) => (carpeta ? carpeta + "/" : "")), LATAM].map((ruta) => `  <url>
+    <loc>${DOMINIO}${ruta}</loc>
     <lastmod>${hoy}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>

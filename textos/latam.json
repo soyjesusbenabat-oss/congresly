@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "locale": "es_LA",
+    "titulo": "Congresly Latinoamérica · Plataforma para gestionar congresos académicos",
+    "descripcion": "Recepción de ponencias, registro, pagos, programa, gafetes y constancias en un solo lugar. Para universidades, sociedades científicas y organizadores de congresos en Latinoamérica.",
+    "og_titulo": "Congresly · La plataforma para gestionar congresos académicos y científicos",
+    "og_alt": "Congresly, plataforma de gestión de congresos"
+  },
+  "nav": {
+    "precio": "Precio",
+    "cta": "Agendar demo"
+  },
+  "hero": {
+    "rotulo": "Congresos en Latinoamérica",
+    "titulo": "La plataforma para gestionar <em>congresos académicos y científicos</em>",
+    "entrada": "Recepción de ponencias, registro, pagos, programa, gafetes y constancias en un solo lugar. Para universidades, sociedades científicas y organizadores de congresos en Latinoamérica.",
+    "cta": "Agende su demo de 30 minutos",
+    "secundario": "Ver cómo funciona",
+    "nota": "Le enviamos su presupuesto en 24 horas."
+  },
+  "panel": {
+    "barra": "congresly · panel",
+    "congreso": "12 Congreso Horizonte Salud",
+    "estado": "Abierto",
+    "n1": "128",
+    "n1_t": "Ponencias recibidas",
+    "n2": "342",
+    "n2_t": "Personas registradas",
+    "n3": "24",
+    "n3_t": "Sesiones en programa",
+    "lista": "Qué toca ahora",
+    "l1": "Evaluación de ponencias",
+    "l1_e": "Terminada",
+    "l2": "Registro con tarifa reducida",
+    "l2_e": "En curso",
+    "l3": "Gafetes con código QR",
+    "l3_e": "Siguiente",
+    "l4": "Entrega de constancias",
+    "l4_e": "Programada",
+    "chip1": "Ponencia aceptada",
+    "chip1_det": "Aviso enviado a los autores",
+    "chip2": "Constancia lista",
+    "chip2_det": "Con código de verificación",
+    "aviso": "Ilustración con datos ficticios."
+  },
+  "problema": {
+    "rotulo": "El problema",
+    "titulo": "Del correo y la hoja de cálculo a un solo sistema",
+    "p1": "Las ponencias llegan por correo y se pierden entre versiones.",
+    "p2": "El registro y los pagos se cuadran a mano al final.",
+    "p3": "Las constancias se hacen una a una, días después del congreso."
+  },
+  "pasos": {
+    "titulo": "De la convocatoria a la constancia",
+    "p1": "Publique la convocatoria y reciba ponencias con sus coautores.",
+    "p2": "Evalúe en doble ciego con asignación automática de revisores.",
+    "p3": "Abra el registro con tarifas por fecha y perfil.",
+    "p4": "Arme el programa por salas, con aviso de solapamientos.",
+    "p5": "Controle el acceso con gafetes QR y entregue constancias verificables al terminar."
+  },
+  "como": {
+    "d2_titulo": "Recepción y evaluación de ponencias",
+    "d2_texto": "Los autores envían su propuesta; la plataforma la asigna a revisores en doble ciego, recoge las puntuaciones y comunica la decisión.",
+    "d3_titulo": "Gafete QR y control de acceso",
+    "d3_texto": "Cada asistente recibe su gafete con código QR. En la puerta basta un celular para registrar entradas, sesiones, material o actos sociales.",
+    "d3_p1": "Gafete",
+    "d4_titulo": "Asistencia, encuesta y constancia",
+    "d4_texto": "La plataforma suma los minutos presenciales y en línea, pide la encuesta de satisfacción y libera la constancia cuando corresponde.",
+    "d4_p3": "Constancia"
+  },
+  "demo2": {
+    "cabecera": "Nueva ponencia",
+    "modalidad_val": "Ponencia oral",
+    "enviar": "Enviar ponencia",
+    "recibida": "Recibida · PO-027",
+    "decision_det": "Ponencia oral · Sala A, jueves 10:30"
+  },
+  "demo3": {
+    "acreditacion": "Gafete",
+    "afiliacion": "Facultad de Medicina",
+    "rol": "Asistente"
+  },
+  "demo4": {
+    "certificado": "Constancia de asistencia",
+    "descargar": "Descargar constancia (PDF)"
+  },
+  "modulos": {
+    "titulo": "Active solo lo que su congreso necesita",
+    "m1": "Recepción y evaluación de ponencias",
+    "m2": "Registro y pagos",
+    "m3": "Programa y salas",
+    "m4": "Gafetes y control de acceso, con lector en el celular que funciona sin conexión",
+    "m5": "Constancias verificables",
+    "m6": "Aula virtual con grabaciones",
+    "m7": "Créditos de educación continua",
+    "m8": "Encuestas",
+    "m9": "Asistente de IA",
+    "m10": "Web del congreso con su imagen, en español, inglés, portugués e italiano"
+  },
+  "para": {
+    "titulo": "Para quien organiza el congreso, con equipo grande o pequeño",
+    "uni_d": "Organizan su congreso cada año con el mismo equipo pequeño.",
+    "soc_t": "Sociedades científicas y colegios profesionales",
+    "soc_d": "Con congresos de varios cientos de asistentes y créditos de educación continua.",
+    "opc_t": "Organizadores de congresos",
+    "opc_d": "Llevan varios eventos y clientes a la vez."
+  },
+  "precio": {
+    "rotulo": "Precio",
+    "titulo": "Su presupuesto, en 24 horas",
+    "entrada": "Cuéntenos qué congreso organiza, cuántas personas espera y qué módulos necesita. Le enviamos un presupuesto para su congreso.",
+    "cta": "Pedir presupuesto",
+    "incluye": "Qué incluye",
+    "i1": "La web del congreso con su imagen",
+    "i2": "La configuración de la plataforma",
+    "i3": "La formación de su equipo",
+    "i4": "El soporte",
+    "pagos": "Los asistentes pagan con tarjeta internacional, transferencia u orden de compra.",
+    "secretaria": "Si su congreso necesita también secretaría técnica, se la ofrecemos."
+  },
+  "confianza": {
+    "rotulo": "Confianza",
+    "titulo": "Probada en congresos reales",
+    "c1_t": "En uso desde 2026",
+    "c1_d": "Primer congreso con la plataforma: Gendercom (Granada, 2026).",
+    "c2_t": "Preparada para muchas ponencias",
+    "c2_d": "El reparto automático de revisores está comprobado con una simulación de 1.000 propuestas.",
+    "c3_t": "Datos protegidos",
+    "c3_d": "Aplicamos el reglamento europeo de protección de datos, uno de los más exigentes del mundo."
+  },
+  "preguntas": {
+    "q1": "¿Trabajan con instituciones fuera de España?",
+    "a1": "Sí. Hacemos la demo y el soporte en su horario, por videollamada y correo.",
+    "q2": "¿Cuánto cuesta?",
+    "a2": "Depende del tamaño del congreso y de los módulos que necesite. Cuéntenos su caso y le enviamos el presupuesto en 24 horas.",
+    "q3": "¿Cómo pagan el registro los asistentes?",
+    "a3": "Con tarjeta internacional, transferencia u orden de compra de su institución.",
+    "q4": "¿En qué idiomas está?",
+    "a4": "Español, inglés, portugués e italiano, en la web, el área del asistente y los correos.",
+    "q5": "¿Cuánto tarda la puesta en marcha?",
+    "a5": "Un congreso con registro y pago puede estar abierto en unos días. Si incluye convocatoria de ponencias, evaluación y una web a medida, conviene empezar unos meses antes de abrir la convocatoria."
+  },
+  "contacto": {
+    "rotulo": "Agende su demo",
+    "entrada": "Cuéntenos qué organiza y le mostraremos la plataforma en una videollamada de 30 minutos.",
+    "lista1": "Recorrido por los módulos que le interesan",
+    "lista2": "Presupuesto en 24 horas",
+    "lista3": "Demos de lunes a viernes, por la mañana en Ciudad de México, Bogotá y Lima",
+    "entidad": "Institución",
+    "tipo": "Tipo de institución",
+    "tipo_opc": "Organizador de congresos",
+    "tipo_soc": "Sociedad científica o colegio profesional",
+    "pais": "País",
+    "paises": ["México", "Colombia", "Perú", "Chile", "Argentina", "Otro"],
+    "zona": "Zona horaria para la demo",
+    "zonas": ["Ciudad de México", "Bogotá", "Lima", "Santiago de Chile", "Buenos Aires", "Otra"],
+    "telefono": "Teléfono, con código de país (opcional)",
+    "mensaje_ph": "Por ejemplo: congreso anual, unas 400 personas, con ponencias y constancias.",
+    "enviar": "Agendar demo",
+    "gracias": "Gracias. Hemos recibido su solicitud y le escribiremos en 24 horas.",
+    "asunto": "Solicitud de demo de Congresly · Latinoamérica"
+  },
+  "pie": {
+    "espana": "Congresly España"
+  }
+}

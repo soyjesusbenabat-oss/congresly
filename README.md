@@ -22,6 +22,15 @@ node construir.mjs
 
 `index.html` se genera: no se edita a mano.
 
+## Página de Latinoamérica (/latam)
+
+`latam.html` (GitHub Pages la sirve en `/latam`) es la página de aterrizaje de la campaña C4 de Google Ads. También la genera `construir.mjs`:
+
+- `textos/latam.json`: sus textos; lo que no esté ahí sale de `textos/es.json`.
+- `fuente/latam.html`: su estructura; las animaciones y los iconos se toman de `fuente/plantilla.html`.
+
+Vocabulario de la región: registro, gafete, constancia, ponencia. Sin euros, IVA, Redsys ni Intracom. El formulario añade país, zona horaria, `origen=latam`, las etiquetas UTM y `gclid`. Sin WhatsApp, de momento.
+
 ## Traducir
 
 1. Copiar `textos/es.json` como `textos/en.json` y traducir solo los valores (no las claves).

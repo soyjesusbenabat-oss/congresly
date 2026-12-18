@@ -80,7 +80,8 @@
         "h": "Qué datos tratamos",
         "b": [
           [
-            "Los que usted nos facilita al solicitar una demostración: nombre y apellidos, entidad, tipo de entidad, correo electrónico y, si lo indica, teléfono y una descripción del congreso que organiza.",
+            "Los que usted nos facilita al solicitar una demostración: nombre y apellidos, entidad, tipo de entidad, correo electrónico, país y zona horaria (en la página para Latinoamérica) y, si lo indica, teléfono y una descripción del congreso que organiza.",
+            "En la página para Latinoamérica, al enviar el formulario se añade de qué página y de qué anuncio llega usted (etiquetas de campaña e identificador del clic de Google Ads, si figuran en la dirección). Solo se envían con su solicitud; no se guardan en su navegador.",
             "Los que se generan al intercambiar correos o al celebrar la videollamada de demostración, si usted la solicita.",
             "Datos técnicos mínimos de la visita (dirección IP, navegador, página consultada), que recogen de forma automática el servicio de alojamiento y el de tipografías para servir la web.",
             "Datos estadísticos de la visita, solo si usted acepta las cookies: Google Analytics recoge qué páginas consulta, de dónde llega y qué hace en ellas, con un identificador de su navegador que no nos dice quién es usted. Google Analytics no recibe lo que usted escribe en el formulario. Google Ads registra que lo ha enviado y puede recibir su correo electrónico cifrado de forma irreversible (hash) para saber si llegó desde uno de nuestros anuncios; no recibe el resto de lo que usted escribe."
@@ -95,6 +96,7 @@
             "Atender su solicitud, organizar la demostración y enviarle la información o la propuesta que nos pide: aplicación de medidas precontractuales a petición suya (artículo 6.1.b del RGPD).",
             "Mantener el contacto comercial sobre Congresly mientras su solicitud esté abierta: interés legítimo en dar seguimiento a la petición que usted inició (artículo 6.1.f). Puede oponerse en cualquier momento.",
             "Mantener la web disponible y segura: interés legítimo (artículo 6.1.f).",
+            "Saber qué anuncio originó una solicitud recibida por formulario: interés legítimo en medir el resultado de nuestras campañas (artículo 6.1.f). Puede oponerse en cualquier momento.",
             "Saber cuántas personas visitan la web, qué les interesa y qué anuncios dan resultado: su consentimiento, que da en el aviso de cookies y puede retirar en cualquier momento (artículo 6.1.a)."
           ],
           "No enviamos boletines ni publicidad si usted no lo ha pedido expresamente."
@@ -138,7 +140,8 @@
           "Si considera que no hemos atendido correctamente su solicitud, puede reclamar ante la Agencia Española de Protección de Datos (<a href=\"https://www.aepd.es\" rel=\"noopener\">www.aepd.es</a>)."
         ]
       }
-    ]
+    ],
+    "actualizado": "Última actualización: 17 de diciembre de 2026"
   },
   "cookies": {
     "titulo": "Política de cookies",

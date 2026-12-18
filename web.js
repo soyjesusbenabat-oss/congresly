@@ -191,7 +191,7 @@
     var aparecer = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("visto"); aparecer.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });
-    document.querySelectorAll(".seccion__cabeza, .demo, .modulo, .detalles li, .salud__bloque, .seguro, .perfil, .formulario, .parrilla-marco").forEach(function (el) {
+    document.querySelectorAll(".seccion__cabeza, .demo, .modulo, .detalles li, .salud__bloque, .seguro, .perfil, .pasos li, .lista-modulos li, .formulario, .parrilla-marco").forEach(function (el) {
       el.classList.add("revela");
       aparecer.observe(el);
     });
@@ -203,6 +203,23 @@
   var form = document.getElementById("formulario");
   var estado = form.querySelector(".f-estado");
   var boton = form.querySelector('button[type="submit"]');
+  // En /latam, al elegir el país se propone su zona horaria (se puede cambiar)
+  if (form.pais && form.zona) {
+    var zonaElegida = false;
+    form.zona.addEventListener("change", function () { zonaElegida = form.zona.value !== ""; });
+    form.pais.addEventListener("change", function () {
+      if (!zonaElegida) form.zona.selectedIndex = form.pais.selectedIndex;
+      form.zona.closest("label").classList.remove("error");
+    });
+  }
+  // De qué anuncio llega la visita: solo viaja con el formulario, no se guarda en el navegador
+  function procedencia() {
+    var p = new URLSearchParams(location.search), r = [["origen", form.dataset.origen]];
+    ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"].forEach(function (k) {
+      if (p.get(k)) r.push([k, p.get(k).slice(0, 200)]);
+    });
+    return r;
+  }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (form.web.value || boton.disabled) return;
@@ -223,9 +240,10 @@
     datos.append("subject", form.dataset.asunto + " · " + form.entidad.value.trim());
     datos.append("from_name", "Web de Congresly");
     datos.append("replyto", form.correo.value.trim());
-    ["nombre", "entidad", "tipo", "correo", "telefono", "mensaje"]
-      .filter(function (k) { return form[k].value.trim(); })
+    ["nombre", "entidad", "tipo", "pais", "zona", "correo", "telefono", "mensaje"]
+      .filter(function (k) { return form[k] && form[k].value.trim(); })
       .forEach(function (k) { datos.append(etiquetas[k], form[k].value.trim()); });
+    if (form.dataset.origen) procedencia().forEach(function (par) { datos.append(par[0], par[1]); });
     var destino = form.dataset.destino;
     var fallo = function () {
       boton.disabled = false;
